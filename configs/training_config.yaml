@@ -1,0 +1,11 @@
+# Configuração de treinamento
+model_id: "meta-llama/Meta-Llama-3-8B-Instruct"
+quantization: "4bit"  # 4bit, 8bit, ou none
+num_train_epochs: 3
+per_device_train_batch_size: 2
+gradient_accumulation_steps: 4
+learning_rate: 2.0e-4
+max_seq_length: 2048
+save_strategy: "epoch"
+logging_steps: 10
+bf16: true

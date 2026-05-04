@@ -1,0 +1,24 @@
+version: "3.9"
+services:
+  train:
+    image: nvcr.io/nvidia/pytorch:24.05-py3
+    volumes:
+      - ./:/workspace
+      - ./checkpoints:/checkpoints
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    command: python /workspace/train.py --dataset /workspace/data/processed/train.jsonl --output /checkpoints/llama3
+
+  api:
+    build: .
+    ports: ["8000:8000"]
+    volumes:
+      - ./checkpoints:/checkpoints
+    environment:
+      MODEL_PATH: /checkpoints/llama3/model.gguf
+    command: uvicorn serving.main:app --host 0.0.0.0 --port 8000
